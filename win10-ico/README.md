@@ -15,10 +15,11 @@
 ```bat
 git fetch origin win10-icon-builder
 git checkout origin/win10-icon-builder -- win10-ico
+git reset -q HEAD -- win10-ico
 python win10-ico/apply_win10_icons_oneclick.py
 ```
 
-`git checkout origin/win10-icon-builder -- win10-ico` 仅把构建脚本与清单复制到当前 `main` 工作区（会进入暂存区，可用 `git reset` 取消暂存，不影响主线内容）。脚本执行完成后：
+`git checkout origin/win10-icon-builder -- win10-ico` 仅把构建脚本与清单复制到当前 `main` 工作区，随后 `git reset` 取消暂存，不改变主线内容。脚本执行完成后：
 
 - 新增 150 个 `src/` 下的 PNG / SVG 容器文件（最大原始像素，通常 256×256，baobab 为 48×48）
 - 删除 126 个被替换的旧 SVG 与 `links/` 符号链接条目

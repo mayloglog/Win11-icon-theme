@@ -182,9 +182,11 @@ def main() -> int:
         print("ERROR: current branch is '%s', expected 'main'. "
               "Switch to main or pass --force-branch." % branch)
         return 1
-    dirty = git("status", "--porcelain")
+    # Only tracked changes matter; untracked build tooling under win10-ico/ is fine.
+    dirty = git("status", "--porcelain", "--untracked-files=no")
     if dirty and not args.allow_dirty:
-        print("ERROR: working tree has uncommitted changes; pass --allow-dirty to proceed.")
+        print("ERROR: working tree has uncommitted tracked changes; "
+              "pass --allow-dirty to proceed.")
         return 1
 
     print("Branch: %s | Windows: %s" % (branch, args.win_dir))
